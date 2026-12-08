@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=30">
+  <link rel="stylesheet" href="css/style.css?v=35">
 
   <script type="application/ld+json">
   {
@@ -524,7 +524,7 @@
       </div>
     </section>
 
-    <!-- ============ 5. HOW IT WORKS (animated road trip) ============ -->
+    <!-- ============ 5. HOW IT WORKS (scroll timeline) ============ -->
     <section class="section how" id="how" aria-labelledby="how-title">
       <div class="container">
         <header class="how__head">
@@ -539,22 +539,19 @@
         </header>
 
         <div class="drive" data-drive>
-          <div class="drive__road" aria-hidden="true">
-            <span class="drive__lane"></span>
-            <span class="drive__trail"></span>
-            <span class="drive__pin" style="left:var(--c0); --at:.08">1</span>
-            <span class="drive__pin" style="left:var(--c1); --at:.5">2</span>
-            <span class="drive__pin" style="left:var(--c2); --at:.9">3</span>
-            <img class="drive__car" src="assets/images/cars/swift.webp" alt="" width="1100" height="535" loading="lazy" decoding="async">
-          </div>
+          <div class="drive__rail" aria-hidden="true"><span class="drive__fill"></span></div>
           <ol class="drive__steps">
-            <li class="tstep" style="--at:.08">
+            <li class="tstep" data-step>
+              <span class="tstep__bg" aria-hidden="true"><b>01</b></span>
+              <span class="tstep__node" aria-hidden="true"><i>1</i><svg class="icon"><use href="#i-check"/></svg></span>
               <span class="tstep__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
               <p class="tstep__beat"><span>01</span>Search</p>
               <h3 class="tstep__title">Pick your city and dates.</h3>
               <p class="tstep__text">Choose the car that fits the plan. Swift for the week, Ertiga for the wedding.</p>
             </li>
-            <li class="tstep" style="--at:.5">
+            <li class="tstep" data-step>
+              <span class="tstep__bg" aria-hidden="true"><b>02</b></span>
+              <span class="tstep__node" aria-hidden="true"><i>2</i><svg class="icon"><use href="#i-check"/></svg></span>
               <span class="tstep__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
               <p class="tstep__beat"><span>02</span>Confirm</p>
               <h3 class="tstep__title">We confirm, you bring three things.</h3>
@@ -564,7 +561,9 @@
                 <li><svg class="icon" aria-hidden="true"><use href="#i-id"/></svg>ID</li>
               </ul>
             </li>
-            <li class="tstep" style="--at:.9">
+            <li class="tstep" data-step>
+              <span class="tstep__bg" aria-hidden="true"><b>03</b></span>
+              <span class="tstep__node" aria-hidden="true"><i>3</i><svg class="icon"><use href="#i-check"/></svg></span>
               <span class="tstep__icon"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span>
               <p class="tstep__beat"><span>03</span>Drive</p>
               <h3 class="tstep__title">Here's the key. Go.</h3>
@@ -1016,6 +1015,7 @@
     <a href="#search" class="mbar__btn mbar__btn--primary"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>Book now</a>
   </div>
 
-  <script src="js/script.js?v=18" defer></script>
+  <script src="js/script.js?v=21" defer></script>
+  <script src="js/pickers.js?v=3" defer></script>
 </body>
 </html>

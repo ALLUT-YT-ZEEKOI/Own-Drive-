@@ -381,17 +381,79 @@
     show(0);
   }
 
-  /* ---------- How it works: car drives the road when the section is in view ----------
-     Replays each time it scrolls back into view. */
-  const driveRoad = $('[data-drive]');
-  if (driveRoad) {
-    if (!('IntersectionObserver' in window)) driveRoad.classList.add('is-go');
-    else {
-      new IntersectionObserver(([en]) => {
-        if (en.isIntersecting && en.intersectionRatio >= 0.45) driveRoad.classList.add('is-go');
-        else if (!en.isIntersecting) driveRoad.classList.remove('is-go');
-      }, { threshold: [0, 0.45] }).observe(driveRoad);
-    }
+  /* ---------- How it works: scroll timeline ----------
+     The rail fills as the section scrolls through the viewport (eased, so it
+     glides rather than jumps). Each step lights up when the fill reaches its
+     node; earlier steps then show a tick. Horizontal on desktop, vertical on phones. */
+  const drive = $('[data-drive]');
+  if (drive) {
+    const steps = $$('[data-step]', drive);
+    const nodes = steps.map((st) => $('.tstep__node', st));
+    const vertical = window.matchMedia('(max-width: 720px)');
+    let at = []; // each node's position along the rail, 0..1
+    let target = 0;
+    let p = -1;
+    let raf = 0;
+
+    const measure = () => {
+      const box = drive.getBoundingClientRect();
+      const c = nodes.map((n) => {
+        const r = n.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+      });
+      const first = c[0];
+      const last = c[c.length - 1];
+      const len = vertical.matches ? last.y - first.y : last.x - first.x;
+      drive.style.setProperty('--rx', `${first.x}px`);
+      drive.style.setProperty('--ry', `${first.y}px`);
+      drive.style.setProperty('--rl', `${Math.max(len, 0)}px`);
+      at = c.map((pt) => (len > 0 ? (vertical.matches ? pt.y - first.y : pt.x - first.x) / len : 0));
+    };
+
+    const paint = (v) => {
+      p = v;
+      drive.style.setProperty('--p', v.toFixed(4));
+      drive.style.setProperty('--head', v > 0.005 && v < 0.995 ? '1' : '0');
+      const lit = at.map((a) => v >= a - 0.002);
+      steps.forEach((st, i) => {
+        st.classList.toggle('is-on', lit[i]);
+        st.classList.toggle('is-done', lit[i] && !!lit[i + 1]);
+      });
+    };
+
+    // Starts when the rail reaches 80% down the screen and is done about half a screen later
+    const readTarget = () => {
+      const vh = window.innerHeight;
+      const r = drive.getBoundingClientRect();
+      const startY = vertical.matches ? r.top + 60 : r.top;
+      const span = vertical.matches ? Math.max(r.height * 0.75, vh * 0.35) : vh * 0.45;
+      target = Math.min(1, Math.max(0, (vh * 0.8 - startY) / span));
+    };
+
+    // Time-based easing: settles in about half a second whatever the frame rate
+    let last = 0;
+    const tick = (now) => {
+      raf = 0;
+      const dt = last ? Math.min(now - last, 100) : 16;
+      last = now;
+      const k = 1 - Math.exp(-dt / 140);
+      const next = Math.abs(target - p) < 0.002 ? target : p + (target - p) * k;
+      paint(next);
+      if (next !== target) raf = requestAnimationFrame(tick);
+      else last = 0;
+    };
+    const onScroll = () => {
+      readTarget();
+      if (reduceMQ.matches) { paint(target > 0 ? 1 : 0); return; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    measure();
+    paint(0);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { measure(); paint(Math.max(p, 0)); onScroll(); });
+    window.addEventListener('load', () => { measure(); onScroll(); });
   }
 
   /* ---------- Special offers carousel ----------
