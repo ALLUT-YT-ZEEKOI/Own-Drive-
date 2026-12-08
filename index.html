@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=35">
+  <link rel="stylesheet" href="css/style.css?v=44">
 
   <script type="application/ld+json">
   {
@@ -362,55 +362,53 @@
       </div>
     </section>
 
-    <!-- ============ 3. PLANS ============ -->
+    <!-- ============ 3. PLANS (photo bento) ============ -->
     <section class="section plans" id="plans" aria-labelledby="plans-title">
-      <svg class="plans__road" viewBox="0 0 800 800" aria-hidden="true" data-parallax="0.08">
-        <circle cx="800" cy="800" r="560" fill="none" stroke="#1E1A19" stroke-width="150"/>
-        <circle class="plans__lane" cx="800" cy="800" r="560" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="22 22"/>
-      </svg>
       <div class="container">
-        <header class="section-head section-head--light">
+        <header class="plans__head">
           <p class="kicker kicker--light" data-reveal><span class="kicker__num">02</span>Plans</p>
           <h2 class="h2" id="plans-title" data-split>Keep it for a day. <span class="hl">Or till you fly back.</span></h2>
-          <p class="section-head__lead" data-reveal style="--i:2">Pick how long you need it. We tell you the charges upfront, in plain words, before you say yes.</p>
+          <p class="plans__lead" data-reveal style="--i:2">Pick how long you need it. We tell you the charges upfront, in plain words, before you say yes.</p>
         </header>
 
-        <div class="plans__grid">
-          <article class="plan" data-reveal style="--i:0">
-            <p class="plan__tag">Short plans</p>
-            <h3 class="plan__title">A day or two</h3>
-            <p class="plan__desc">For errands, a family function or an airport pickup.</p>
-            <ul class="plan__list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Quick booking</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Car ready on time</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Clear charges</li>
-            </ul>
-            <a href="#search" class="btn btn--light-outline plan__btn" data-pick-plan="A day or two"><span>Check dates</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </article>
+        <div class="bento">
+          <a href="#search" class="btile btile--tall" data-pick-plan="A day or two" data-reveal style="--i:0">
+            <span class="btile__media" data-img-reveal><img src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&q=75&w=900" srcset="https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&q=75&w=600 600w, https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&q=75&w=900 900w, https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&q=75&w=1200 1200w" sizes="(min-width: 1025px) 420px, (min-width: 721px) 50vw, 100vw" alt="" width="900" height="1200" loading="lazy" decoding="async" style="object-position:50% 70%"></span>
+            <span class="btile__tag">Short plans</span>
+            <span class="btile__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <span class="btile__text">
+              <span class="btile__title">A day or two, <em>for errands, a function or an airport pickup.</em></span>
+              <span class="btile__btn">Check dates <span class="btile__btn-ico"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </span>
+          </a>
 
-          <article class="plan" data-reveal style="--i:1">
-            <p class="plan__tag">Weekend</p>
-            <h3 class="plan__title">The weekend plan</h3>
-            <p class="plan__desc">Need a bigger one this weekend? Sure, take it.</p>
-            <ul class="plan__list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Swap to a 7-seater</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Simple terms</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>People you can reach</li>
-            </ul>
-            <a href="#search" class="btn btn--light-outline plan__btn" data-pick-plan="Weekend"><span>Check dates</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </article>
+          <a href="#search" class="btile" data-pick-plan="Weekend" data-reveal style="--i:1">
+            <span class="btile__media" data-img-reveal><img src="https://images.unsplash.com/photo-1711962842423-28f28b5bbf1d?auto=format&fit=crop&q=75&w=900" srcset="https://images.unsplash.com/photo-1711962842423-28f28b5bbf1d?auto=format&fit=crop&q=75&w=600 600w, https://images.unsplash.com/photo-1711962842423-28f28b5bbf1d?auto=format&fit=crop&q=75&w=900 900w" sizes="(min-width: 1025px) 400px, (min-width: 721px) 50vw, 100vw" alt="" width="900" height="600" loading="lazy" decoding="async" style="object-position:40% 75%"></span>
+            <span class="btile__tag">Weekend</span>
+            <span class="btile__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <span class="btile__text">
+              <span class="btile__title">The weekend plan, <em>a bigger car if you need it.</em></span>
+            </span>
+          </a>
 
-          <article class="plan plan--feature" data-reveal style="--i:2">
-            <p class="plan__tag">For NRIs</p>
-            <h3 class="plan__title">Month-long</h3>
-            <p class="plan__desc">Home for a month? Keep it till you fly back.</p>
-            <ul class="plan__list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One car, the whole stay</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Book before you land</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A local number to call</li>
-            </ul>
-            <a href="#search" class="btn btn--primary plan__btn" data-pick-plan="Month-long (NRI)" data-magnetic><span>Plan my stay</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </article>
+          <a href="#how" class="btile" data-reveal style="--i:2">
+            <span class="btile__media" data-img-reveal><img src="https://images.unsplash.com/photo-1699325974549-fd06639650aa?auto=format&fit=crop&q=75&w=900" srcset="https://images.unsplash.com/photo-1699325974549-fd06639650aa?auto=format&fit=crop&q=75&w=600 600w, https://images.unsplash.com/photo-1699325974549-fd06639650aa?auto=format&fit=crop&q=75&w=900 900w" sizes="(min-width: 1025px) 400px, (min-width: 721px) 50vw, 100vw" alt="" width="900" height="600" loading="lazy" decoding="async" style="object-position:50% 62%"></span>
+            <span class="btile__tag">Every plan</span>
+            <span class="btile__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <span class="btile__text">
+              <span class="btile__title">Deposit, licence, ID. <em>That's all we ask.</em></span>
+            </span>
+          </a>
+
+          <a href="#search" class="btile btile--wide" data-pick-plan="Month-long (NRI)" data-reveal style="--i:3">
+            <span class="btile__media" data-img-reveal><img src="https://images.unsplash.com/photo-1696315072523-1bd90867944b?auto=format&fit=crop&q=75&w=1400" srcset="https://images.unsplash.com/photo-1696315072523-1bd90867944b?auto=format&fit=crop&q=75&w=900 900w, https://images.unsplash.com/photo-1696315072523-1bd90867944b?auto=format&fit=crop&q=75&w=1400 1400w" sizes="(min-width: 1025px) 820px, 100vw" alt="" width="1400" height="700" loading="lazy" decoding="async" style="object-position:50% 58%"></span>
+            <span class="btile__tag btile__tag--hot">For NRIs</span>
+            <span class="btile__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <span class="btile__text btile__text--center">
+              <span class="btile__title">Month-long for NRIs, <em>keep it till you fly back.</em></span>
+              <span class="btile__btn btile__btn--hot">Plan my stay <span class="btile__btn-ico"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -1015,7 +1013,8 @@
     <a href="#search" class="mbar__btn mbar__btn--primary"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>Book now</a>
   </div>
 
-  <script src="js/script.js?v=21" defer></script>
-  <script src="js/pickers.js?v=3" defer></script>
+  <script src="js/vendor/lenis.min.js?v=1.1.20" defer></script>
+  <script src="js/script.js?v=28" defer></script>
+  <script src="js/pickers.js?v=4" defer></script>
 </body>
 </html>

@@ -195,7 +195,9 @@
     const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 80;
     const room = r.top - header - 16;
     const by = Math.min(need, room);
-    if (by > 0) window.scrollBy({ top: by, behavior: 'instant' });
+    if (by <= 0) return;
+    if (window.odLenis) window.odLenis.scrollTo(window.scrollY + by, { immediate: true, force: true });
+    else window.scrollBy({ top: by, behavior: 'instant' });
   }
 
   // Drop down under the field (or above it when there is no room below)

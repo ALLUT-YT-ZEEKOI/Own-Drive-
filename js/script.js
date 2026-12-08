@@ -101,83 +101,47 @@
     revealTargets.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* ---------- Smooth scrolling ----------
-     Inertial wheel scrolling on desktop, eased anchor scrolling everywhere.
-     Touch devices keep native scrolling; reduced motion jumps instantly. */
+  /* ---------- Smooth scrolling (Lenis, js/vendor/lenis.min.js) ----------
+     Eased, inertial scrolling for mouse wheels and trackpads; anchor links glide.
+     Touch screens keep native scrolling. Reduced motion: native scrolling, instant jumps.
+     Pickers, the mobile menu and text areas scroll on their own (see `prevent`). */
   const header = $('[data-header]');
   const headerOffset = () => (header ? header.offsetHeight : 0) + 16;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  const lenis = !reduced && typeof window.Lenis === 'function'
+    ? new window.Lenis({
+      lerp: 0.1,                 // lower = glidier, higher = snappier
+      wheelMultiplier: 1.2,      // a little more travel per wheel notch
+      smoothWheel: true,
+      syncTouch: false,          // phones keep their own native momentum
+      gestureOrientation: 'vertical',
+      prevent: (node) => !!node.matches?.('.pk, [data-mmenu], textarea, select'),
+    })
+    : null;
+  if (lenis) {
+    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    window.odLenis = lenis; // pickers.js uses this to make room for a dropdown
+  }
 
   const smooth = {
-    current: window.scrollY,
-    target: window.scrollY,
-    running: false,
-    locked: false,
-    tween: null,
-    max() { return document.documentElement.scrollHeight - window.innerHeight; },
-    start() {
-      if (this.running) return;
-      this.running = true;
-      requestAnimationFrame(this.step);
-    },
-    step: () => {
-      const s = smooth;
-      if (s.tween) {
-        const t = clamp((performance.now() - s.tween.t0) / s.tween.dur, 0, 1);
-        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        s.current = s.tween.from + (s.tween.to - s.tween.from) * e;
-        if (t >= 1) { s.tween = null; s.target = s.current; }
-      } else {
-        s.current += (s.target - s.current) * 0.1;
-        if (Math.abs(s.target - s.current) < 0.5) s.current = s.target;
-      }
-      window.scrollTo(0, s.current);
-      if (s.tween || s.current !== s.target) requestAnimationFrame(s.step);
-      else s.running = false;
-    },
+    set locked(on) { if (lenis) { if (on) lenis.stop(); else lenis.start(); } },
     to(y) {
-      y = clamp(y, 0, this.max());
+      y = clamp(y, 0, document.documentElement.scrollHeight - window.innerHeight);
       if (reduced) { window.scrollTo(0, y); return; }
-      this.current = window.scrollY;
-      const dist = Math.abs(y - this.current);
-      this.tween = { from: this.current, to: y, t0: performance.now(), dur: clamp(dist * 0.5, 450, 1300) };
-      this.target = y;
-      this.start();
+      if (lenis) {
+        const dist = Math.abs(y - window.scrollY);
+        lenis.scrollTo(y, { duration: clamp(dist * 0.5, 500, 1400) / 1000, easing: easeInOut });
+      } else {
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
     },
   };
   const scrollToEl = (el) => {
     if (!el) return;
     smooth.to(el === document.body ? 0 : el.getBoundingClientRect().top + window.scrollY - headerOffset());
   };
-
-  window.addEventListener('scroll', () => {
-    if (!smooth.running) { smooth.current = smooth.target = window.scrollY; }
-  }, { passive: true });
-
-  const canScrollInside = (el, dy) => {
-    while (el && el !== document.body && el !== document.documentElement) {
-      if (el.matches?.('textarea, select, [data-mmenu]')) return true;
-      const st = getComputedStyle(el);
-      if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight) {
-        if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight) || (dy < 0 && el.scrollTop > 0)) return true;
-      }
-      el = el.parentElement;
-    }
-    return false;
-  };
-
-  if (finePointer) {
-    window.addEventListener('wheel', (e) => {
-      if (reduced || smooth.locked || e.ctrlKey || e.defaultPrevented) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (canScrollInside(e.target, e.deltaY)) return;
-      e.preventDefault();
-      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1;
-      if (smooth.tween) { smooth.tween = null; smooth.current = window.scrollY; }
-      if (!smooth.running) smooth.current = window.scrollY;
-      smooth.target = clamp(smooth.target + e.deltaY * unit, 0, smooth.max());
-      smooth.start();
-    }, { passive: false });
-  }
 
   // Anchor links (runs after any element-specific click handlers below)
   document.addEventListener('click', (e) => {
@@ -290,7 +254,9 @@
     }
   }
   const requestFrame = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
-  window.addEventListener('scroll', requestFrame, { passive: true });
+  // With Lenis, update in the same frame it moves the page (no one-frame lag)
+  if (lenis) lenis.on('scroll', onFrame);
+  else window.addEventListener('scroll', requestFrame, { passive: true });
   window.addEventListener('resize', requestFrame);
   onFrame();
 
@@ -506,7 +472,7 @@
   const whoCards = $$('[data-who-card]');
   const activateWho = (card) => whoCards.forEach((c) => c.classList.toggle('is-active', c === card));
   whoCards.forEach((card) => {
-    card.addEventListener('mouseenter', () => { if (window.innerWidth > 1024) activateWho(card); });
+    card.addEventListener('mouseenter', () => { if (window.innerWidth > 1024 && !root.classList.contains('lenis-scrolling')) activateWho(card); });
     card.addEventListener('focusin', () => activateWho(card));
     card.addEventListener('click', () => activateWho(card));
   });
@@ -666,22 +632,28 @@
   }
 
   /* --- Plans: pre-set sensible dates, then go to the search --- */
+  // The dates each plan fills in
+  const planRange = (plan) => {
+    let start = addDays(today, 1);
+    let len = 1;
+    if (plan === 'Weekend') {
+      const toSat = (6 - today.getDay() + 7) % 7 || 7;
+      start = addDays(today, toSat);
+      len = 2;
+    } else if (plan === 'Month-long (NRI)') {
+      len = 30;
+    }
+    return { start, len, end: addDays(start, len) };
+  };
+
   $$('[data-pick-plan]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (!search) return;
       const f = search.elements;
       const plan = btn.dataset.pickPlan;
-      let start = addDays(today, 1);
-      let len = 1;
-      if (plan === 'Weekend') {
-        const toSat = (6 - today.getDay() + 7) % 7 || 7;
-        start = addDays(today, toSat);
-        len = 2;
-      } else if (plan === 'Month-long (NRI)') {
-        len = 30;
-      }
+      const { start, end } = planRange(plan);
       f.from.value = iso(start);
-      f.to.value = iso(addDays(start, len));
+      f.to.value = iso(end);
       f.to.min = f.from.value;
       setValue(bform, 'plan', plan);
     });
@@ -776,7 +748,7 @@
       $('[data-next-label]', nextBtn).textContent = NEXT_LABELS[step] || '';
       if (focus) {
         $('.bpanel.is-active .bpanel__title', bform)?.focus({ preventScroll: true });
-        if (bform.getBoundingClientRect().top < 0) bform.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        if (bform.getBoundingClientRect().top < 0) scrollToEl(bform);
       }
     };
     // Moving forward checks every step on the way
