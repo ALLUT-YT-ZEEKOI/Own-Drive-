@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Available cars · OwnDrive</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="OwnDrive is a self-drive car rental in Kottayam and Kochi, Kerala. Pick your city and dates, choose a Swift, Baleno, Seltos or Ertiga, and get the key. Deposit, licence and ID. That's it.">
+  <meta name="theme-color" content="#F47726">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OwnDrive">
+  <meta property="og:title" content="OwnDrive · Self-drive car rental, Kottayam">
+  <meta property="og:description" content="Whatever you need to do, we'll make it easy to go. Ready cars, simple terms, and people you can actually reach.">
+  <meta property="og:image" content="assets/images/owndrive-logo.svg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=51">
+</head>
+<body>
+  <!-- Inline icon sprite (inline so it also works when opened from the file system) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a11 11 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5a6 6 0 0 0 2.8 2.4c.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .6-.3 1.3-.9 1.6-.6.3-1.4.4-2.6 0a9.6 9.6 0 0 1-4.6-4.3c-.6-1.1-.6-2.2-.1-2.8Z" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V12l2-5h12l2 5v4.5M4 12h16M3 16.5h18v2H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="14.3" r="1" fill="currentColor"/><circle cx="16.5" cy="14.3" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.2 12H21M17.5 12v3M20.5 12v2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-licence" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h10M7 12.5h6M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="15" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="4" y="8" width="16.5" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.3" cy="13.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.2 13.6 4 11.4l1.3-1.3 7.2.9 4.1-4.1a1.8 1.8 0 0 1 2.5 2.5l-4.1 4.1.9 7.2-1.3 1.3-2.2-6.2-3.3 3.3.3 2.1-1 1-1.4-2.8-2.8-1.4 1-1 2.1.3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M8 4.5h3.5l1 8H18l1.5 6h-3l-1-3H9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top" data-header>
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo" aria-label="OwnDrive home">
+        <img src="assets/images/owndrive-logo.svg" alt="OwnDrive" width="148" height="38">
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#fleet">Our fleet</a></li>
+          <li><a class="nav__link" href="index.html#plans">Plans</a></li>
+          <li><a class="nav__link" href="index.html#how">How it works</a></li>
+          <li><a class="nav__link" href="index.html#cities">Locations</a></li>
+          <li><a class="nav__link" href="index.html#faq">FAQs</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+919847012345" data-contact="tel">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-contact-label="phone">+91 98470 12345</span>
+        </a>
+        <a href="index.html#search" class="btn btn--dark btn--sm" data-magnetic><span>Book now</span></a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mmenu" id="mobile-menu" data-mmenu aria-hidden="true">
+    <div class="mmenu__road" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><circle cx="400" cy="400" r="270" fill="none" stroke="#0C0808" stroke-width="90"/><circle cx="400" cy="400" r="270" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 14"/></svg>
+    </div>
+    <nav class="mmenu__nav" aria-label="Mobile">
+      <ol class="mmenu__list">
+        <li style="--i:0"><a href="index.html#search"><span>01</span>Book a car</a></li>
+        <li style="--i:1"><a href="index.html#fleet"><span>02</span>Our fleet</a></li>
+        <li style="--i:2"><a href="index.html#plans"><span>03</span>Plans</a></li>
+        <li style="--i:3"><a href="index.html#how"><span>04</span>How it works</a></li>
+        <li style="--i:4"><a href="index.html#cities"><span>05</span>Locations</a></li>
+        <li style="--i:5"><a href="index.html#faq"><span>06</span>FAQs</a></li>
+      </ol>
+    </nav>
+    <div class="mmenu__foot" style="--i:6">
+      <p class="script">Sure, take mine.</p>
+      <div class="mmenu__contacts">
+        <a href="tel:+919847012345" class="btn btn--dark" data-contact="tel"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Call us</span></a>
+        <a href="https://wa.me/919847012345" class="btn btn--outline" target="_blank" rel="noopener" data-contact="wa"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="section cars-page" aria-labelledby="cars-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__num">01</span>Available cars</p>
+          <h1 class="h2" id="cars-title">Pick your car, <span class="hl">we'll keep it ready.</span></h1>
+        </header>
+
+        <div class="results" data-results>
+          <div class="trip" data-trip hidden>
+            <div class="trip__info">
+              <span class="trip__icon"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span>
+              <p><small data-results-count>Your trip</small><span data-trip-text></span></p>
+            </div>
+            <button type="button" class="trip__edit" data-trip-edit aria-expanded="false" aria-controls="trip-edit"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Change</button>
+          </div>
+
+          <form class="trip-edit" id="trip-edit" data-trip-edit-form novalidate hidden aria-labelledby="trip-edit-title">
+            <p class="trip-edit__title" id="trip-edit-title">Edit your trip</p>
+            <div class="trip-edit__fields">
+              <div class="field">
+                <div class="fbox">
+                  <label for="trip-e-city">Pick-up city</label>
+                  <select id="trip-e-city" name="city">
+                    <option>Kottayam</option>
+                    <option>Kochi</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <div class="fbox">
+                  <label for="trip-e-drop">Drop-off city</label>
+                  <select id="trip-e-drop" name="drop">
+                    <option>Kottayam</option>
+                    <option>Kochi</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <div class="fbox fbox--pair">
+                  <div class="fbox__cell">
+                    <label for="trip-e-from">Pick-up date</label>
+                    <input id="trip-e-from" name="from" type="date" required data-date-from>
+                  </div>
+                  <div class="fbox__cell">
+                    <span class="fbox__label" aria-hidden="true">Time</span>
+                    <select name="fromTime" aria-label="Pick-up time" data-times></select>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <div class="fbox fbox--pair">
+                  <div class="fbox__cell">
+                    <label for="trip-e-to">Return date</label>
+                    <input id="trip-e-to" name="to" type="date" required data-date-to>
+                  </div>
+                  <div class="fbox__cell">
+                    <span class="fbox__label" aria-hidden="true">Time</span>
+                    <select name="toTime" aria-label="Return time" data-times></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="trip-edit__err" data-trip-edit-err aria-live="polite"></p>
+            <div class="trip-edit__actions">
+              <button class="btn btn--outline btn--sm" type="button" data-trip-edit-cancel><span>Cancel</span></button>
+              <button class="btn btn--dark btn--sm" type="submit"><span>Update trip</span></button>
+            </div>
+          </form>
+
+          <!-- Same cards as the fleet section on index.html: keep the two in sync. -->
+          <div class="fleet__grid">
+          <article class="car" data-type="hatchback" data-reveal style="--i:0">
+            <div class="car__media">
+              <img src="https://images.unsplash.com/photo-1699064321414-91dcb16ac292?auto=format&fit=crop&q=75&w=900" srcset="https://images.unsplash.com/photo-1699064321414-91dcb16ac292?auto=format&fit=crop&q=75&w=480 480w, https://images.unsplash.com/photo-1699064321414-91dcb16ac292?auto=format&fit=crop&q=75&w=720 720w, https://images.unsplash.com/photo-1699064321414-91dcb16ac292?auto=format&fit=crop&q=75&w=960 960w" sizes="(max-width: 720px) 80vw, (max-width: 1240px) 45vw, 320px" alt="Placeholder photo: a blue sports car in a parking garage" width="960" height="720" loading="lazy" decoding="async" style="object-position:50% 60%">
+              <span class="car__type">Hatchback</span>
+              <span class="car__seats"><svg class="icon" aria-hidden="true"><use href="#i-seat"/></svg>5</span>
+            </div>
+            <div class="car__info">
+              <div class="car__head">
+                <h3 class="car__name">Swift</h3>
+                <p class="car__rate">Rate told<br>upfront</p>
+              </div>
+              <ul class="car__specs">
+                <li><span>Seats</span><strong>5</strong></li>
+                <li><span>Best for</span><strong>City</strong></li>
+                <li><span>Feel</span><strong>Easy in town</strong></li>
+              </ul>
+              <a href="index.html#book" class="btn btn--primary car__btn" data-pick-car="Swift"><span>Rent now</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article class="car" data-type="hatchback" data-reveal style="--i:1">
+            <div class="car__media">
+              <img src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&q=75&w=900" srcset="https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&q=75&w=480 480w, https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&q=75&w=720 720w, https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&q=75&w=960 960w" sizes="(max-width: 720px) 80vw, (max-width: 1240px) 45vw, 320px" alt="Placeholder photo: a black sports car on a road" width="960" height="720" loading="lazy" decoding="async" style="object-position:50% 60%">
+              <span class="car__type">Premium hatchback</span>
+              <span class="car__seats"><svg class="icon" aria-hidden="true"><use href="#i-seat"/></svg>5</span>
+            </div>
+            <div class="car__info">
+              <div class="car__head">
+                <h3 class="car__name">Baleno</h3>
+                <p class="car__rate">Rate told<br>upfront</p>
+              </div>
+              <ul class="car__specs">
+                <li><span>Seats</span><strong>5</strong></li>
+                <li><span>Best for</span><strong>Highway</strong></li>
+                <li><span>Feel</span><strong>Roomy &amp; comfortable</strong></li>
+              </ul>
+              <a href="index.html#book" class="btn btn--primary car__btn" data-pick-car="Baleno"><span>Rent now</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article class="car" data-type="suv" data-reveal style="--i:2">
+            <div class="car__media">
+              <img src="https://images.unsplash.com/photo-1699325974549-fd06639650aa?auto=format&fit=crop&q=75&w=900" srcset="https://images.unsplash.com/photo-1699325974549-fd06639650aa?auto=format&fit=crop&q=75&w=480 480w, https://images.unsplash.com/photo-1699325974549-fd06639650aa?auto=format&fit=crop&q=75&w=720 720w, https://images.unsplash.com/photo-1699325974549-fd06639650aa?auto=format&fit=crop&q=75&w=960 960w" sizes="(max-width: 720px) 80vw, (max-width: 1240px) 45vw, 320px" alt="Placeholder photo: a grey SUV parked by a modern building" width="960" height="720" loading="lazy" decoding="async" style="object-position:50% 62%">
+              <span class="car__type">SUV</span>
+              <span class="car__seats"><svg class="icon" aria-hidden="true"><use href="#i-seat"/></svg>5</span>
+            </div>
+            <div class="car__info">
+              <div class="car__head">
+                <h3 class="car__name">Seltos</h3>
+                <p class="car__rate">Rate told<br>upfront</p>
+              </div>
+              <ul class="car__specs">
+                <li><span>Seats</span><strong>5</strong></li>
+                <li><span>Best for</span><strong>Hills</strong></li>
+                <li><span>Feel</span><strong>Higher, sturdier ride</strong></li>
+              </ul>
+              <a href="index.html#book" class="btn btn--primary car__btn" data-pick-car="Seltos"><span>Rent now</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article class="car" data-type="mpv" data-reveal style="--i:3">
+            <div class="car__media">
+              <img src="https://images.unsplash.com/photo-1696315072523-1bd90867944b?auto=format&fit=crop&q=75&w=900" srcset="https://images.unsplash.com/photo-1696315072523-1bd90867944b?auto=format&fit=crop&q=75&w=480 480w, https://images.unsplash.com/photo-1696315072523-1bd90867944b?auto=format&fit=crop&q=75&w=720 720w, https://images.unsplash.com/photo-1696315072523-1bd90867944b?auto=format&fit=crop&q=75&w=960 960w" sizes="(max-width: 720px) 80vw, (max-width: 1240px) 45vw, 320px" alt="Placeholder photo: a dark SUV parked in front of a building" width="960" height="720" loading="lazy" decoding="async" style="object-position:50% 62%">
+              <span class="car__type">7-seater MPV</span>
+              <span class="car__seats"><svg class="icon" aria-hidden="true"><use href="#i-seat"/></svg>7</span>
+            </div>
+            <div class="car__info">
+              <div class="car__head">
+                <h3 class="car__name">Ertiga</h3>
+                <p class="car__rate">Rate told<br>upfront</p>
+              </div>
+              <ul class="car__specs">
+                <li><span>Seats</span><strong>7</strong></li>
+                <li><span>Best for</span><strong>Family</strong></li>
+                <li><span>Feel</span><strong>Room for everyone</strong></li>
+              </ul>
+              <a href="index.html#book" class="btn btn--primary car__btn" data-pick-car="Ertiga"><span>Rent now</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="assets/images/owndrive-logo.svg" alt="OwnDrive" width="190" height="49" loading="lazy">
+          <p class="footer__desc">OwnDrive · Self-drive car rental, Kottayam</p>
+          <p class="script footer__script">Here's the key.</p>
+        </div>
+        <nav class="footer__col" aria-label="Footer">
+          <p class="footer__h">Explore</p>
+          <ul>
+            <li><a href="index.html#search">Book a car</a></li>
+            <li><a href="index.html#fleet">Our fleet</a></li>
+            <li><a href="index.html#plans">Plans</a></li>
+            <li><a href="index.html#how">How it works</a></li>
+            <li><a href="index.html#faq">FAQs</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col">
+          <p class="footer__h">Locations</p>
+          <ul>
+            <li><a href="index.html#search" data-pick-city="Kottayam">Self-drive car in Kottayam</a></li>
+            <li><a href="index.html#search" data-pick-city="Kochi">Self-drive car in Kochi</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__h">Talk to us</p>
+          <ul>
+            <li><a href="tel:+919847012345" data-contact="tel" data-contact-label="phone">+91 98470 12345</a></li>
+            <li><a href="https://wa.me/919847012345" target="_blank" rel="noopener" data-contact="wa">WhatsApp</a></li>
+            <li><a href="mailto:hello@owndrive.in" data-contact="mail" data-contact-label="email">hello@owndrive.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> OwnDrive. All yours.</p>
+        <p class="footer__credits">Car photos via Wikimedia Commons, backgrounds removed:
+          <a href="https://commons.wikimedia.org/wiki/File:2020_Suzuki_Swift_GL_(A2L,_5-door_hatchback).png" target="_blank" rel="noopener">Swift</a> by PageOrganizer (CC BY-SA 4.0),
+          <a href="https://commons.wikimedia.org/wiki/File:Baleno_Maruti_Suzuki.png" target="_blank" rel="noopener">Baleno</a> by Edito Freak (CC BY-SA 3.0),
+          <a href="https://commons.wikimedia.org/wiki/File:Kia_Seltos.png" target="_blank" rel="noopener">Seltos</a> by Ki hoon (CC BY-SA 4.0),
+          <a href="https://commons.wikimedia.org/wiki/File:2025_Maruti_Suzuki_Ertiga_VXi_S-CNG.png" target="_blank" rel="noopener">Ertiga</a> by Vivek Singh Moto AV (CC BY 4.0).</p>
+        <a href="index.html" class="footer__top-link">Back to top <svg class="icon" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <svg class="footer__road" viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="400" cy="400" r="250" fill="none" stroke="#0C0808" stroke-width="80"/>
+      <circle cx="400" cy="400" r="250" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 14"/>
+    </svg>
+  </footer>
+
+  <!-- Sticky mobile action bar -->
+  <div class="mbar" data-mbar>
+    <a href="tel:+919847012345" class="mbar__btn" data-contact="tel"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+    <a href="index.html#search" class="mbar__btn mbar__btn--primary"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>Book now</a>
+  </div>
+
+  <script src="js/vendor/lenis.min.js?v=1.1.20" defer></script>
+  <script src="js/script.js?v=33" defer></script>
+  <script src="js/pickers.js?v=6" defer></script>
+</body>
+</html>

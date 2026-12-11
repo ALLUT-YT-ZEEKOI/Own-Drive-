@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=44">
+  <link rel="stylesheet" href="css/style.css?v=51">
 
   <script type="application/ld+json">
   {
@@ -133,11 +133,6 @@
             <p class="banner__tag">Self-drive car rental · Kottayam &amp; Kochi</p>
             <h1 class="banner__title" id="hero-title"><span>Here's the key.</span> <em>All yours.</em></h1>
             <p class="banner__text">Pick a car, pick your dates and drive it like your own. Charges told upfront, cars ready on time.</p>
-            <dl class="banner__stats">
-              <div><dt>4</dt><dd>Everyday <br>cars</dd></div>
-              <div><dt>2</dt><dd>Cities: Kottayam <br>&amp; Kochi</dd></div>
-              <div><dt>3</dt><dd>Documents: deposit, <br>licence, ID</dd></div>
-            </dl>
           </div>
 
           <div class="banner__car" aria-hidden="true">
@@ -159,12 +154,6 @@
         <form class="search" id="search" data-search aria-labelledby="search-title" novalidate>
           <div class="search__top">
             <p class="search__q" id="search-title">Which car do you need?</p>
-            <div class="ctypes" role="radiogroup" aria-labelledby="search-title">
-              <label class="ctype"><input type="radio" name="carType" value="any" checked><span class="ctype__ui"><span>Any car</span><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg></span></label>
-              <label class="ctype"><input type="radio" name="carType" value="hatchback"><span class="ctype__ui"><span>Hatchback</span><img src="assets/images/cars/swift.webp" alt="" width="64" height="34" loading="lazy" decoding="async"></span></label>
-              <label class="ctype"><input type="radio" name="carType" value="suv"><span class="ctype__ui"><span>SUV</span><img src="assets/images/cars/seltos.webp" alt="" width="64" height="34" loading="lazy" decoding="async"></span></label>
-              <label class="ctype"><input type="radio" name="carType" value="mpv"><span class="ctype__ui"><span>7-seater</span><img src="assets/images/cars/ertiga.webp" alt="" width="64" height="34" loading="lazy" decoding="async"></span></label>
-            </div>
             <a class="now-card" href="https://wa.me/919847012345" target="_blank" rel="noopener" data-contact="wa-today">
               <span class="now-card__text"><small>Need a car <b>today?</b></small><strong>WhatsApp us</strong></span>
               <span class="now-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
@@ -234,8 +223,7 @@
               <span>Let's drive</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </button>
           </div>
-        </form>
-      </div>
+        </form>      </div>
     </section>
 
     <!-- ============ 1b. SPECIAL OFFERS (carousel) ============ -->
@@ -405,9 +393,7 @@
             <span class="btile__tag btile__tag--hot">For NRIs</span>
             <span class="btile__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
             <span class="btile__text btile__text--center">
-              <span class="btile__title">Month-long for NRIs, <em>keep it till you fly back.</em></span>
-              <span class="btile__btn btile__btn--hot">Plan my stay <span class="btile__btn-ico"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
-            </span>
+              <span class="btile__title">Month-long for NRIs, <em>keep it till you fly back.</em></span>            </span>
           </a>
         </div>
       </div>
@@ -446,7 +432,6 @@
                 <h3 class="car__name">Swift</h3>
                 <p class="car__rate">Rate told<br>upfront</p>
               </div>
-              <p class="car__fit">For the daily run, quick errands and narrow lanes.</p>
               <ul class="car__specs">
                 <li><span>Seats</span><strong>5</strong></li>
                 <li><span>Best for</span><strong>City</strong></li>
@@ -467,7 +452,6 @@
                 <h3 class="car__name">Baleno</h3>
                 <p class="car__rate">Rate told<br>upfront</p>
               </div>
-              <p class="car__fit">For work weeks, airport runs and longer drives.</p>
               <ul class="car__specs">
                 <li><span>Seats</span><strong>5</strong></li>
                 <li><span>Best for</span><strong>Highway</strong></li>
@@ -488,7 +472,6 @@
                 <h3 class="car__name">Seltos</h3>
                 <p class="car__rate">Rate told<br>upfront</p>
               </div>
-              <p class="car__fit">For hill roads, highway trips and the scenic route.</p>
               <ul class="car__specs">
                 <li><span>Seats</span><strong>5</strong></li>
                 <li><span>Best for</span><strong>Hills</strong></li>
@@ -509,7 +492,6 @@
                 <h3 class="car__name">Ertiga</h3>
                 <p class="car__rate">Rate told<br>upfront</p>
               </div>
-              <p class="car__fit">For family landings, weddings and the whole gang.</p>
               <ul class="car__specs">
                 <li><span>Seats</span><strong>7</strong></li>
                 <li><span>Best for</span><strong>Family</strong></li>
@@ -847,10 +829,10 @@
                   <legend class="field__legend">Car</legend>
                   <div class="cpick">
                     <label class="cpick__opt"><input type="radio" name="car" value="" checked><span><span class="cpick__img cpick__img--any"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span><b>Any car</b><small>We'll suggest</small></span></label>
-                    <label class="cpick__opt"><input type="radio" name="car" value="Swift"><span><span class="cpick__img"><img src="assets/images/cars/swift.webp" alt="" width="96" height="52" decoding="async"></span><b>Swift</b><small>Hatchback</small></span></label>
-                    <label class="cpick__opt"><input type="radio" name="car" value="Baleno"><span><span class="cpick__img"><img src="assets/images/cars/baleno.webp" alt="" width="96" height="52" decoding="async"></span><b>Baleno</b><small>Premium hatch</small></span></label>
-                    <label class="cpick__opt"><input type="radio" name="car" value="Seltos"><span><span class="cpick__img"><img src="assets/images/cars/seltos.webp" alt="" width="96" height="52" decoding="async"></span><b>Seltos</b><small>SUV</small></span></label>
-                    <label class="cpick__opt"><input type="radio" name="car" value="Ertiga"><span><span class="cpick__img"><img src="assets/images/cars/ertiga.webp" alt="" width="96" height="52" decoding="async"></span><b>Ertiga</b><small>7-seater</small></span></label>
+                    <label class="cpick__opt"><input type="radio" name="car" value="Swift"><span><span class="cpick__img"><img src="assets/images/cars/swift.webp" alt="" width="96" height="52" loading="lazy" decoding="async"></span><b>Swift</b><small>Hatchback</small></span></label>
+                    <label class="cpick__opt"><input type="radio" name="car" value="Baleno"><span><span class="cpick__img"><img src="assets/images/cars/baleno.webp" alt="" width="96" height="52" loading="lazy" decoding="async"></span><b>Baleno</b><small>Premium hatch</small></span></label>
+                    <label class="cpick__opt"><input type="radio" name="car" value="Seltos"><span><span class="cpick__img"><img src="assets/images/cars/seltos.webp" alt="" width="96" height="52" loading="lazy" decoding="async"></span><b>Seltos</b><small>SUV</small></span></label>
+                    <label class="cpick__opt"><input type="radio" name="car" value="Ertiga"><span><span class="cpick__img"><img src="assets/images/cars/ertiga.webp" alt="" width="96" height="52" loading="lazy" decoding="async"></span><b>Ertiga</b><small>7-seater</small></span></label>
                   </div>
                 </fieldset>
                 <fieldset class="field bform__plan">
@@ -996,8 +978,7 @@
           <a href="https://commons.wikimedia.org/wiki/File:2020_Suzuki_Swift_GL_(A2L,_5-door_hatchback).png" target="_blank" rel="noopener">Swift</a> by PageOrganizer (CC BY-SA 4.0),
           <a href="https://commons.wikimedia.org/wiki/File:Baleno_Maruti_Suzuki.png" target="_blank" rel="noopener">Baleno</a> by Edito Freak (CC BY-SA 3.0),
           <a href="https://commons.wikimedia.org/wiki/File:Kia_Seltos.png" target="_blank" rel="noopener">Seltos</a> by Ki hoon (CC BY-SA 4.0),
-          <a href="https://commons.wikimedia.org/wiki/File:2025_Maruti_Suzuki_Ertiga_VXi_S-CNG.png" target="_blank" rel="noopener">Ertiga</a> by Vivek Singh Moto AV (CC BY 4.0).
-          3D car in the banner: "Ferrari 458 Italia" by vicent091036 (CC BY 4.0), from the <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf" target="_blank" rel="noopener">three.js examples</a>.</p>
+          <a href="https://commons.wikimedia.org/wiki/File:2025_Maruti_Suzuki_Ertiga_VXi_S-CNG.png" target="_blank" rel="noopener">Ertiga</a> by Vivek Singh Moto AV (CC BY 4.0).</p>
         <a href="#top" class="footer__top-link">Back to top <svg class="icon" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -1014,7 +995,7 @@
   </div>
 
   <script src="js/vendor/lenis.min.js?v=1.1.20" defer></script>
-  <script src="js/script.js?v=28" defer></script>
-  <script src="js/pickers.js?v=4" defer></script>
+  <script src="js/script.js?v=33" defer></script>
+  <script src="js/pickers.js?v=6" defer></script>
 </body>
 </html>

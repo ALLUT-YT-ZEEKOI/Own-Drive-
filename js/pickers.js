@@ -420,5 +420,5 @@
   }
 
   /* ---------- Go ---------- */
-  $$('.search select, .search input[type="date"], .bform select, .bform input[type="date"]').forEach(enhance);
+  $$('.search select, .search input[type="date"], .bform select, .bform input[type="date"], .bk-edit select, .bk-edit input[type="date"], .trip-edit select, .trip-edit input[type="date"]').forEach(enhance);
 })();

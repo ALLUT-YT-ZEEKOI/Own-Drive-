@@ -87,12 +87,17 @@
   /* ---------- Reveal on scroll (IntersectionObserver) ---------- */
   const revealTargets = [...$$('[data-reveal]'), ...$$('[data-split]')];
   if ('IntersectionObserver' in window && !reduced) {
+    const reveal = (el) => { el.classList.add('is-in'); io.unobserve(el); };
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         // Reveal on entry, and anything already scrolled past (after a jump link)
-        if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
+        if (!entry.isIntersecting && entry.boundingClientRect.bottom >= 0) return;
+        reveal(entry.target);
+        // Items in a sideways-scrolling row (phone carousels) never cross the viewport
+        // vertically on their own, so they reveal together with the first one.
+        const row = entry.target.parentElement;
+        if (row && row.scrollWidth > row.clientWidth + 1) {
+          $$(':scope > [data-reveal]:not(.is-in)', row).forEach(reveal);
         }
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
@@ -125,15 +130,19 @@
     window.odLenis = lenis; // pickers.js uses this to make room for a dropdown
   }
 
+  // While the page scrolls itself (anchor links, "Rent now"), the header stays put
+  let autoScrollUntil = 0;
   const smooth = {
     set locked(on) { if (lenis) { if (on) lenis.stop(); else lenis.start(); } },
     to(y) {
       y = clamp(y, 0, document.documentElement.scrollHeight - window.innerHeight);
-      if (reduced) { window.scrollTo(0, y); return; }
+      if (reduced) { autoScrollUntil = performance.now() + 300; window.scrollTo(0, y); return; }
       if (lenis) {
-        const dist = Math.abs(y - window.scrollY);
-        lenis.scrollTo(y, { duration: clamp(dist * 0.5, 500, 1400) / 1000, easing: easeInOut });
+        const duration = clamp(Math.abs(y - window.scrollY) * 0.5, 500, 1400);
+        autoScrollUntil = performance.now() + duration + 200;
+        lenis.scrollTo(y, { duration: duration / 1000, easing: easeInOut });
       } else {
+        autoScrollUntil = performance.now() + 1200;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
     },
@@ -165,7 +174,7 @@
   const updateHeader = (y) => {
     if (!header) return;
     header.classList.toggle('is-scrolled', y > 12);
-    if (root.classList.contains('menu-open')) header.classList.remove('is-hidden');
+    if (root.classList.contains('menu-open') || performance.now() < autoScrollUntil) header.classList.remove('is-hidden');
     else if (y > lastY + 2 && y > 480) header.classList.add('is-hidden');
     else if (y < lastY - 2 || y < 480) header.classList.remove('is-hidden');
     lastY = y;
@@ -505,7 +514,7 @@
 
   const timeLabel = (hhmm) => {
     const [h, m] = hhmm.split(':').map(Number);
-    return `${((h + 11) % 12) + 1}:${pad(m)} ${h < 12 ? 'AM' : 'PM'}`;
+    return `${((h + 11) % 12) + 1}:${pad(m)}\u00a0${h < 12 ? 'AM' : 'PM'}`;
   };
   const dateLabel = (v) => (v ? parseISO(v).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '');
   const dateLabelLong = (v) => (v ? parseISO(v).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '');
@@ -595,22 +604,87 @@
         to: f.to.value, toTime: f.toTime.value,
         type: f.carType?.value || 'any',
       });
-      highlightFleet(trip.type);
-      applyTripToBooking();
-      showTrip();
-      scrollToEl($('#fleet'));
+      location.href = `cars.html?${tripParams()}`;
     });
   }
 
-  /* Car-type chips: highlight matching cars in the fleet */
-  const CAR_TYPES = { any: 'Any car', hatchback: 'Hatchback', suv: 'SUV', mpv: '7-seater' };
-  function highlightFleet(type) {
-    $$('.car[data-type]').forEach((card) => {
-      const match = type !== 'any' && card.dataset.type === type;
-      card.classList.toggle('is-match', match);
-      card.classList.toggle('is-dimmed', type !== 'any' && !match);
-    });
+  const TRIP_KEYS = ['city', 'drop', 'from', 'fromTime', 'to', 'toTime'];
+  const tripParams = (extra = {}) => new URLSearchParams({ ...Object.fromEntries(TRIP_KEYS.map((k) => [k, trip[k] || ''])), ...extra }).toString();
+
+  // A trip passed in the URL (from the search, or back from the cars page)
+  const params = new URLSearchParams(location.search);
+  if (params.get('city') && params.get('from') && params.get('to')) {
+    TRIP_KEYS.forEach((k) => { trip[k] = params.get(k) || ''; });
+    if (!trip.drop) trip.drop = trip.city;
+    trip.type = 'any';
   }
+
+  /* --- Cars page: list the cars for the searched trip --- */
+  const results = $('[data-results]');
+  if (results && !trip.city) location.replace('index.html#search');
+  else if (results) {
+    showTrip();
+    const cards = $$('.car', results);
+    $('[data-results-count]', results).textContent = `${cards.length} car${cards.length === 1 ? '' : 's'} available`;
+    const refreshLinks = () => $$('[data-pick-car]', results).forEach((a) => { a.href = `book.html?${tripParams({ car: a.dataset.pickCar })}`; });
+    refreshLinks();
+
+    // "Change" edits the trip here instead of leaving the page
+    const editBtn = $('[data-trip-edit]', results);
+    const editForm = $('[data-trip-edit-form]', results);
+    if (editBtn && editForm) {
+      const ef = editForm.elements;
+      const editErr = $('[data-trip-edit-err]', editForm);
+      const setOpen = (on) => {
+        editForm.hidden = !on;
+        editBtn.setAttribute('aria-expanded', String(on));
+      };
+      editBtn.addEventListener('click', () => {
+        if (!editForm.hidden) { setOpen(false); return; }
+        ef.city.value = trip.city;
+        ef.drop.value = trip.drop;
+        ef.from.value = trip.from;
+        ef.to.min = trip.from || todayISO;
+        ef.to.value = trip.to;
+        ef.fromTime.value = trip.fromTime;
+        ef.toTime.value = trip.toTime;
+        editErr.textContent = '';
+        setOpen(true);
+        editForm.querySelector('.pk-btn')?.focus();
+      });
+      $('[data-trip-edit-cancel]', editForm).addEventListener('click', () => { setOpen(false); editBtn.focus(); });
+      document.addEventListener('pointerdown', (ev) => {
+        if (editForm.hidden || editForm.contains(ev.target) || editBtn.contains(ev.target) || ev.target.closest('.pk, .pk-backdrop')) return;
+        setOpen(false);
+      });
+      editForm.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && !document.querySelector('.pk')) { setOpen(false); editBtn.focus(); }
+      });
+      editForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const start = new Date(`${ef.from.value}T${ef.fromTime.value}`);
+        const end = new Date(`${ef.to.value}T${ef.toTime.value}`);
+        let msg = '';
+        if (!ef.from.value || !ef.to.value) msg = 'Pick your pick-up and return dates.';
+        else if (ef.from.value < todayISO) msg = 'Pick-up date has already passed.';
+        else if (end <= start) msg = 'Return needs to be after pick-up.';
+        editErr.textContent = msg;
+        if (msg) return;
+        Object.assign(trip, {
+          city: ef.city.value, drop: ef.drop.value,
+          from: ef.from.value, fromTime: ef.fromTime.value,
+          to: ef.to.value, toTime: ef.toTime.value,
+        });
+        showTrip();
+        refreshLinks();
+        history.replaceState(null, '', `cars.html?${tripParams()}`);
+        setOpen(false);
+        editBtn.focus();
+      });
+    }
+  }
+
+  const CAR_TYPES = { any: 'Any car', hatchback: 'Hatchback', suv: 'SUV', mpv: '7-seater' };
 
   function showTrip() {
     if (!tripBar || !trip.city) return;
@@ -669,22 +743,22 @@
   });
 
   /* --- Fleet: "Rent now" → confirm form with car + trip filled in --- */
-  $$('[data-pick-car]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!trip.city && search) {
-        // No search yet: carry over whatever is in the widget
-        const f = search.elements;
-        Object.assign(trip, {
-          city: f.city.value, drop: f.drop.disabled ? f.city.value : f.drop.value,
-          from: f.from.value, fromTime: f.fromTime.value, to: f.to.value, toTime: f.toTime.value,
-        });
-        applyTripToBooking();
-      }
-      setValue(bform, 'car', btn.dataset.pickCar);
-      // Trip and car are filled in: jump the confirm form to its last step
-      bform?.dispatchEvent(new CustomEvent('od:goto', { detail: 3 }));
-      setTimeout(() => $('#bf-name')?.focus({ preventScroll: true }), reduced ? 0 : 1000);
-    });
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pick-car]');
+    if (!btn) return;
+    if (!trip.city && search) {
+      // No search yet: carry over whatever is in the widget
+      const f = search.elements;
+      Object.assign(trip, {
+        city: f.city.value, drop: f.drop.disabled ? f.city.value : f.drop.value,
+        from: f.from.value, fromTime: f.fromTime.value, to: f.to.value, toTime: f.toTime.value,
+      });
+      applyTripToBooking();
+    }
+    setValue(bform, 'car', btn.dataset.pickCar);
+    // Trip and car are filled in: jump the confirm form to its last step
+    bform?.dispatchEvent(new CustomEvent('od:goto', { detail: 3 }));
+    setTimeout(() => $('#bf-name')?.focus({ preventScroll: true }), reduced ? 0 : 1000);
   });
 
   /* --- Confirm form → WhatsApp --- */
@@ -766,7 +840,8 @@
     goStep(1, { focus: false });
     // Live booking pass (sits beside the form) + recap above the send button
     const put = (k, v) => $$(`[data-sum="${k}"]`).forEach((el) => { el.textContent = v; });
-    const when = (d, t) => (d ? `${dateLabel(d)} · ${timeLabel(t)}` : 'Pick a date');
+    // Non-breaking inside "12 Dec" and "10:00 AM", so a narrow pass wraps only at the dot
+    const when = (d, t) => (d ? `${dateLabel(d).replace(/ /g, '\u00a0')} · ${timeLabel(t)}` : 'Pick a date');
     const syncSummary = () => {
       put('city', f.city.value);
       put('drop', f.drop.value);
@@ -818,5 +893,26 @@
         done.focus({ preventScroll: true });
       }
     });
+  }
+
+  /* --- Back from the cars page: trip + car filled in, straight to the last step --- */
+  if (trip.city && !results) {
+    if (search) {
+      ['city', 'drop', 'from', 'fromTime', 'to', 'toTime'].forEach((k) => { if (trip[k]) search.elements[k].value = trip[k]; });
+      const sameCity = $('[data-same-city]', search);
+      sameCity.checked = trip.city === trip.drop;
+      sameCity.dispatchEvent(new Event('change'));
+    }
+    applyTripToBooking();
+    showTrip();
+    const car = params.get('car');
+    if (car && bform) {
+      setValue(bform, 'car', car);
+      bform.dispatchEvent(new CustomEvent('od:goto', { detail: 3 }));
+      window.addEventListener('load', () => {
+        scrollToEl($('#book'));
+        setTimeout(() => $('#bf-name')?.focus({ preventScroll: true }), reduced ? 0 : 1000);
+      });
+    }
   }
 })();
